@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Body Temperature Checker</title>
+<link rel="stylesheet" href="Day35.css">
+</head>
+<body>
+
+  <div class="content-box">
+    <h2>🌡️ Body Temperature Checker</h2>
+    <p>Please enter your body temperature (°C):</p>
+    <input type="text" id="tempInput" placeholder="e.g. 36.5">
+    <button onclick="checkTemperature()">Check Status</button>
+    <p id="result"></p>
+  </div>
+
+<script>
+function checkTemperature() {
+    let input = document.getElementById("tempInput").value;
+
+    if (input.trim() === "") {
+        document.getElementById("result").innerHTML = "❌ Please enter a temperature!";
+        return;
+    }
+
+    let temp = input * 1; // Renamed from 'tempt' to 'temp'
+    let message;
+
+    if (isNaN(temp)) {
+        message = "❌ Please enter a valid number.";
+    } else if (temp < 35) {
+        message = "⚠️ Too Low! Possible Hypothermia.";
+    } else if (temp >= 35 && temp < 36.1) {
+        message = "🔹 Slightly Low. Stay warm!";
+    } else if (temp >= 36.1 && temp <= 37.2) {
+        message = "✅ Normal. You are healthy!";
+    } else if (temp > 37.2 && temp <= 38) {
+        message = "🌡️ Slightly High. Monitor yourself.";
+    } else if (temp > 38) {
+        message = "🚨 High Temperature! Possible Fever.";
+    } else {
+        message = "❓ Unexpected input.";
+    }
+
+    document.getElementById("result").innerHTML = message;
+}
+</script>
+
+</body>
+</html>
